@@ -1,0 +1,112 @@
+.nb-field {
+  --_h: var(--nb-control-h-md);
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--nb-font-body);
+  color: var(--nb-ink);
+}
+
+.nb-field--sm {
+  --_h: var(--nb-control-h-sm);
+}
+
+.nb-field--lg {
+  --_h: var(--nb-control-h-lg);
+}
+
+.nb-field__label {
+  margin-bottom: 6px;
+  font: 700 13px / 1.2 var(--nb-font-display);
+}
+
+.nb-field__required {
+  margin-left: 2px;
+  color: var(--nb-color-error);
+}
+
+.nb-field__control {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-height: var(--_h);
+  background: var(--nb-surface);
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  transition:
+    transform var(--nb-duration) var(--nb-ease),
+    box-shadow var(--nb-duration) var(--nb-ease);
+}
+
+/* Focus lifts the field onto a hard shadow */
+.nb-field__control:focus-within {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-field__addon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.nb-field__addon--prepend {
+  border-right: var(--nb-border);
+}
+
+.nb-field__addon--append {
+  border-left: var(--nb-border);
+}
+
+.nb-field--invalid .nb-field__control {
+  border-color: var(--nb-color-error);
+}
+
+.nb-field--invalid .nb-field__control:focus-within {
+  box-shadow: var(--nb-shadow-x) var(--nb-shadow-y) 0 0 var(--nb-color-error);
+}
+
+.nb-field--disabled .nb-field__control {
+  background: var(--nb-disabled-bg);
+  border-style: dashed;
+  border-color: var(--nb-muted);
+}
+
+.nb-field__hint,
+.nb-field__error {
+  margin: 0;
+}
+
+.nb-field__hint,
+.nb-field__error:not(:empty) {
+  margin-top: 6px;
+}
+
+.nb-field__hint,
+.nb-field__error {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.nb-field__hint {
+  color: var(--nb-muted);
+}
+
+.nb-field__error {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--nb-color-error);
+}
+
+/* Small red square in front of the message, Bauhaus style */
+.nb-field__error:not(:empty)::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}

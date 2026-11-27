@@ -1,0 +1,55 @@
+.nb-input__native {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  /* 16px keeps iOS from zooming in on focus */
+  font: 500 16px / 1.4 var(--nb-font-body);
+}
+
+.nb-input__native::placeholder {
+  color: var(--nb-muted);
+  opacity: 1;
+}
+
+.nb-input__native:disabled {
+  color: var(--nb-muted);
+  cursor: not-allowed;
+}
+
+textarea.nb-input__native {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  resize: vertical;
+}
+
+textarea.nb-input__native--autogrow {
+  resize: none;
+  overflow: hidden;
+}
+
+.nb-input__native[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.nb-input__native[type='number']::-webkit-inner-spin-button,
+.nb-input__native[type='number']::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.nb-input__counter {
+  font: 600 12px / 1 var(--nb-font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--nb-muted);
+}
+
+.nb-input__counter--limit {
+  color: var(--nb-color-error);
+}

@@ -1,0 +1,170 @@
+.nb-button {
+  --_bg: var(--nb-color-primary);
+  --_fg: var(--nb-color-on-primary);
+  --_h: var(--nb-control-h-md);
+  --_px: 20px;
+  --_fs: 15px;
+  --_radius: var(--nb-radius);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--_h);
+  min-width: var(--_h);
+  padding: 0 var(--_px);
+  margin: 0;
+  border: var(--nb-border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--nb-weight-bold) var(--_fs) / 1 var(--nb-font-display);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--nb-shadow);
+  transition:
+    transform var(--nb-duration) var(--nb-ease),
+    box-shadow var(--nb-duration) var(--nb-ease),
+    background-color var(--nb-duration) var(--nb-ease);
+}
+
+.nb-button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nb-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .nb-button:not(.nb-button--disabled):hover {
+    transform: translate(-1px, -1px);
+    box-shadow: calc(var(--nb-shadow-x) + 1px) calc(var(--nb-shadow-y) + 1px) 0 0 var(--nb-ink);
+  }
+}
+
+/* Pressed: the face drops onto its shadow */
+.nb-button:not(.nb-button--disabled):active {
+  transform: translate(var(--nb-shadow-x), var(--nb-shadow-y));
+  box-shadow: 0 0 0 0 var(--nb-ink);
+}
+
+.nb-button:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: var(--nb-focus-offset);
+}
+
+/* Variants */
+.nb-button--secondary {
+  --_bg: var(--nb-color-secondary);
+  --_fg: var(--nb-color-on-secondary);
+}
+
+.nb-button--danger {
+  --_bg: var(--nb-color-danger);
+  --_fg: var(--nb-color-on-danger);
+}
+
+.nb-button--ghost {
+  --_bg: transparent;
+  --_fg: var(--nb-ink);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* text-decoration does not reach into inline-flex children, so underline the label itself */
+.nb-button--ghost .nb-button__label {
+  /* the default overflow: hidden would clip the underline */
+  overflow: visible;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.nb-button--ghost:not(.nb-button--disabled):hover,
+.nb-button--ghost:not(.nb-button--disabled):active {
+  transform: none;
+  box-shadow: none;
+}
+
+.nb-button--ghost:not(.nb-button--disabled):hover .nb-button__label {
+  text-decoration-thickness: 4px;
+}
+
+/* Sizes */
+.nb-button--sm {
+  --_h: var(--nb-control-h-sm);
+  --_px: 14px;
+  --_fs: 13px;
+}
+
+.nb-button--lg {
+  --_h: var(--nb-control-h-lg);
+  --_px: 28px;
+  --_fs: 17px;
+}
+
+/* Shapes: Bauhaus circle and pill next to the default rectangle */
+.nb-button--pill {
+  --_radius: var(--nb-radius-pill);
+}
+
+.nb-button--circle {
+  --_radius: 50%;
+  width: var(--_h);
+  padding: 0;
+}
+
+.nb-button--block {
+  display: flex;
+  width: 100%;
+}
+
+/* States */
+.nb-button--disabled {
+  --_bg: var(--nb-disabled-bg);
+  --_fg: var(--nb-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+  border-color: var(--nb-muted);
+}
+
+.nb-button--ghost.nb-button--disabled {
+  --_bg: transparent;
+  border-color: transparent;
+}
+
+.nb-button--loading {
+  cursor: progress;
+}
+
+.nb-button--loading .nb-button__content {
+  visibility: hidden;
+}
+
+/* Spinner: a square that turns, no blur, no gradient */
+.nb-button__spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 3px solid var(--_fg);
+  background: transparent;
+  animation: nb-button-spin 700ms steps(4) infinite;
+}
+
+@keyframes nb-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,61 @@
+/*
+ * Design tokens. Override any of them on :root (or on a wrapper) to retheme the kit.
+ * Volume comes from hard offset shadows and solid borders, never from blur.
+ */
+:root {
+  /* Palette: Bauhaus primaries on warm paper */
+  --nb-ink: #111111;
+  --nb-paper: #fff8e7;
+  --nb-surface: #ffffff;
+  --nb-muted: #5c5547;
+  --nb-disabled-bg: #ebe5d6;
+  --nb-yellow: #ffd23f;
+  --nb-red: #e63a2e;
+  --nb-blue: #1f4fa8;
+  --nb-pink: #ff6fb5;
+  --nb-green: #2fbf71;
+
+  /* Roles */
+  --nb-color-primary: var(--nb-yellow);
+  --nb-color-on-primary: var(--nb-ink);
+  --nb-color-secondary: var(--nb-surface);
+  --nb-color-on-secondary: var(--nb-ink);
+  --nb-color-danger: var(--nb-red);
+  --nb-color-on-danger: #ffffff;
+  --nb-color-focus: var(--nb-blue);
+  --nb-color-error: var(--nb-red);
+
+  /* Lines and corners */
+  --nb-border-width: 3px;
+  --nb-border: var(--nb-border-width) solid var(--nb-ink);
+  --nb-radius: 6px;
+  --nb-radius-pill: 999px;
+
+  /* Hard shadows */
+  --nb-shadow-x: 4px;
+  --nb-shadow-y: 4px;
+  --nb-shadow: var(--nb-shadow-x) var(--nb-shadow-y) 0 0 var(--nb-ink);
+  --nb-shadow-sm: 2px 2px 0 0 var(--nb-ink);
+  --nb-shadow-lg: 8px 8px 0 0 var(--nb-ink);
+
+  /* Type: fonts are not bundled, load them in the app (both have Cyrillic) */
+  --nb-font-display: 'Unbounded', system-ui, sans-serif;
+  --nb-font-body: 'Onest', system-ui, sans-serif;
+  --nb-weight-bold: 800;
+
+  /* Controls */
+  --nb-control-h-sm: 36px;
+  --nb-control-h-md: 44px;
+  --nb-control-h-lg: 56px;
+
+  /* Focus */
+  --nb-focus-width: 3px;
+  --nb-focus-offset: 3px;
+
+  /* Motion */
+  --nb-duration: 120ms;
+  --nb-duration-slow: 220ms;
+  --nb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --nb-overlay: rgb(17 17 17 / 0.55);
+}
