@@ -4,9 +4,10 @@ import UiInput from '../src/components/UiInput.vue'
 import type { InputProps, InputValue } from '../src/types'
 
 type Exposed = { insert: (text: string) => void; focus: () => void }
+type InputWrapper = VueWrapper<InstanceType<typeof UiInput>>
 
 function mountInput(props: InputProps = {}, attrs: Record<string, unknown> = {}) {
-  let wrapper: VueWrapper
+  let wrapper: InputWrapper
   wrapper = mount(UiInput, {
     props: {
       'modelValue': '',
@@ -18,7 +19,7 @@ function mountInput(props: InputProps = {}, attrs: Record<string, unknown> = {})
   return wrapper
 }
 
-function lastValue(wrapper: VueWrapper) {
+function lastValue(wrapper: InputWrapper) {
   const events = wrapper.emitted('update:modelValue') ?? []
   return events.length ? events[events.length - 1]![0] : undefined
 }

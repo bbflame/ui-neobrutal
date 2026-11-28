@@ -48,6 +48,13 @@
   --nb-control-h-md: 44px;
   --nb-control-h-lg: 56px;
 
+  /* Spacing (UiStack, UiCluster, UiCard) */
+  --nb-space-xs: 4px;
+  --nb-space-sm: 8px;
+  --nb-space-md: 16px;
+  --nb-space-lg: 24px;
+  --nb-space-xl: 40px;
+
   /* Focus */
   --nb-focus-width: 3px;
   --nb-focus-offset: 3px;

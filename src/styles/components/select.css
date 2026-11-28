@@ -1,0 +1,147 @@
+.nb-select__box {
+  position: relative;
+  display: flex;
+  flex: auto;
+  min-width: 0;
+}
+
+.nb-select__trigger {
+  display: flex;
+  flex: auto;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  min-height: calc(var(--_h) - 2 * var(--nb-border-width));
+  padding: 0 12px 0 14px;
+  margin: 0;
+  border: 0;
+  border-radius: var(--nb-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nb-select__trigger:focus-visible {
+  outline: none;
+}
+
+.nb-select__trigger:disabled {
+  cursor: not-allowed;
+  color: var(--nb-muted);
+}
+
+.nb-select__value {
+  flex: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keep the text out from under the clear button */
+.nb-select--clearable .nb-select__value {
+  margin-right: 30px;
+}
+
+.nb-select__value--placeholder {
+  color: var(--nb-muted);
+}
+
+.nb-select__chevron {
+  transition: transform var(--nb-duration) var(--nb-ease);
+}
+
+.nb-select--open .nb-select__chevron {
+  transform: rotate(180deg);
+}
+
+/* Over the trigger, just left of the chevron (12px padding + 18px icon + 6px gap) */
+.nb-select__clear {
+  position: absolute;
+  top: 50%;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin-top: -14px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nb-select__clear:hover {
+  border-color: var(--nb-ink);
+}
+
+.nb-select__clear:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: 1px;
+}
+
+/* The list lives in <body>, so it carries its own fonts */
+.nb-select__list {
+  box-sizing: border-box;
+  max-height: min(320px, 50vh);
+  max-width: calc(100vw - 16px);
+  padding: 6px;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font: 15px / 1.3 var(--nb-font-body);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-select__list--sm {
+  font-size: 14px;
+}
+
+.nb-select__list--lg {
+  font-size: 17px;
+}
+
+.nb-select__option {
+  position: relative;
+  padding: 10px 12px 10px 28px;
+  border: 2px solid transparent;
+  border-radius: calc(var(--nb-radius) - 2px);
+  cursor: pointer;
+}
+
+.nb-select__option--active {
+  border-color: var(--nb-ink);
+  background: var(--nb-paper);
+}
+
+/* Selected: a primary square in front, Bauhaus marker instead of a checkmark */
+.nb-select__option--selected {
+  font-weight: 700;
+}
+
+.nb-select__option--selected::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  background: var(--nb-color-primary);
+  outline: 2px solid var(--nb-ink);
+}
+
+.nb-select__option--disabled {
+  color: var(--nb-muted);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}

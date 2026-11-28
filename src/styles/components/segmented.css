@@ -1,0 +1,95 @@
+.nb-segmented {
+  --_h: var(--nb-control-h-md);
+  --_fs: 14px;
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--nb-ink);
+  font-family: var(--nb-font-display);
+}
+
+.nb-segmented--sm {
+  --_h: var(--nb-control-h-sm);
+  --_fs: 13px;
+}
+
+.nb-segmented--lg {
+  --_h: var(--nb-control-h-lg);
+  --_fs: 16px;
+}
+
+.nb-segmented--block {
+  display: flex;
+}
+
+.nb-segmented__label {
+  font: 700 13px / 1.2 var(--nb-font-display);
+}
+
+/* A recessed track with a raised thumb: the checked segment sits on its own shadow */
+.nb-segmented__list {
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+  height: var(--_h);
+  padding: 4px;
+  overflow-x: auto;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-disabled-bg);
+}
+
+.nb-segmented__option {
+  display: inline-flex;
+  flex: 1 0 auto;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 14px;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: calc(var(--nb-radius) - 3px);
+  background: transparent;
+  color: inherit;
+  font: 700 var(--_fs) / 1 var(--nb-font-display);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--nb-duration) var(--nb-ease),
+    box-shadow var(--nb-duration) var(--nb-ease);
+}
+
+.nb-segmented--sm .nb-segmented__option {
+  padding: 0 10px;
+}
+
+.nb-segmented__option--checked {
+  border-color: var(--nb-ink);
+  background: var(--nb-color-primary);
+  color: var(--nb-color-on-primary);
+  box-shadow: var(--nb-shadow-sm);
+}
+
+@media (hover: hover) {
+  .nb-segmented__option:not(.nb-segmented__option--checked, :disabled):hover {
+    border-color: var(--nb-ink);
+    background: var(--nb-surface);
+  }
+}
+
+.nb-segmented__option:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: 1px;
+}
+
+.nb-segmented__option:disabled {
+  color: var(--nb-muted);
+  cursor: not-allowed;
+}
+
+.nb-segmented--disabled {
+  opacity: 0.6;
+}

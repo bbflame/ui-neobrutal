@@ -1,0 +1,34 @@
+.nb-tooltip-anchor {
+  display: inline-block;
+}
+
+.nb-tooltip {
+  box-sizing: border-box;
+  max-width: min(260px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-ink);
+  color: var(--nb-paper);
+  font: 600 13px / 1.35 var(--nb-font-body);
+  box-shadow: 3px 3px 0 0 var(--nb-color-primary);
+}
+
+.nb-tooltip[hidden] {
+  display: none;
+}
+
+.nb-tooltip--open {
+  animation: nb-tooltip-in var(--nb-duration) var(--nb-ease);
+}
+
+@keyframes nb-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--_from, 4px));
+  }
+}
+
+.nb-tooltip--bottom {
+  --_from: -4px;
+}

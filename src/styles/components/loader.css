@@ -1,0 +1,120 @@
+.nb-loader {
+  --_size: 32px;
+  --_stroke: max(2px, calc(var(--_size) / 8));
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--nb-ink);
+  vertical-align: middle;
+}
+
+.nb-loader--center {
+  display: flex;
+  margin: 0 auto;
+}
+
+.nb-loader--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+}
+
+/* Ring: an ink track with a primary quarter, turning at a steady pace */
+.nb-loader__ring {
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--_stroke) solid currentcolor;
+  border-top-color: var(--nb-color-primary);
+  border-radius: 50%;
+  animation: nb-loader-spin 800ms linear infinite;
+}
+
+/* Inside colored buttons the primary quarter would vanish: cut it out instead */
+.nb-button .nb-loader__ring {
+  border-top-color: transparent;
+}
+
+/* Shapes: Bauhaus circle, square and triangle hop in turn */
+.nb-loader__shapes {
+  --_shape: calc(var(--_size) / 2.2);
+
+  display: inline-flex;
+  gap: calc(var(--_shape) / 3);
+  align-items: flex-end;
+  height: var(--_size);
+}
+
+.nb-loader__shape {
+  width: var(--_shape);
+  height: var(--_shape);
+  border: max(2px, calc(var(--_shape) / 6)) solid var(--nb-ink);
+  box-sizing: border-box;
+  animation: nb-loader-hop 900ms var(--nb-ease) infinite;
+}
+
+.nb-loader__shape--circle {
+  border-radius: 50%;
+  background: var(--nb-red);
+}
+
+.nb-loader__shape--square {
+  background: var(--nb-yellow);
+  animation-delay: 150ms;
+}
+
+.nb-loader__shape--triangle {
+  border: 0;
+  background: var(--nb-blue);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  animation-delay: 300ms;
+}
+
+.nb-loader__text {
+  font: 700 13px / 1.2 var(--nb-font-display);
+}
+
+.nb-loader--spinner .nb-loader__text {
+  position: absolute;
+  font-size: calc(var(--_size) / 4);
+}
+
+@keyframes nb-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nb-loader-hop {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-60%);
+  }
+}
+
+@keyframes nb-loader-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/*
+ * Reduced motion: a loader must still say "busy", so it pulses instead of moving.
+ * Beats the kit-wide reduced-motion rule in base.css by specificity.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .nb-loader .nb-loader__ring,
+  .nb-loader .nb-loader__shape {
+    animation: nb-loader-pulse 1.6s ease-in-out infinite !important;
+  }
+}

@@ -1,0 +1,34 @@
+.nb-skeleton {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 2px solid var(--nb-disabled-bg);
+  border-radius: calc(var(--nb-radius) - 2px);
+  background: var(--nb-disabled-bg);
+  animation: nb-skeleton-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.nb-skeleton--text {
+  height: 0.9em;
+  margin: 0.25em 0;
+}
+
+.nb-skeleton--circle {
+  flex: none;
+  border-radius: 50%;
+}
+
+.nb-skeleton-lines {
+  display: block;
+  width: 100%;
+}
+
+.nb-skeleton-lines > .nb-skeleton:last-child:not(:first-child) {
+  width: 60%;
+}
+
+/* Flat pulse between two paper tones: no shimmer gradient */
+@keyframes nb-skeleton-pulse {
+  from { background-color: var(--nb-disabled-bg); }
+  to { background-color: var(--nb-paper); }
+}

@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<ModalProps>(), {
   type: 'center',
   size: 'md',
   closable: true,
-  to: 'body',
+  to: undefined,
 })
 
 const emit = defineEmits<{
@@ -41,6 +41,8 @@ const isOpen = computed(() => stack.isOpen(key.value))
 const isTop = computed(() => stack.isTop(key.value))
 const params = computed(() => stack.params[key.value])
 const zIndex = computed(() => config.zIndex + Math.max(stack.depth(key.value), 0))
+// Empty string keeps it in place; no value uses the configured target.
+const teleportTo = computed(() => props.to ?? config.teleportTo)
 const closeLabel = computed(() => props.closeLabel ?? config.labels.close)
 // With a custom header slot, put `:id="titleId"` on its heading.
 const labelledBy = computed(() => (props.title || slots.header ? titleId : undefined))
@@ -140,8 +142,8 @@ defineExpose({ close, isOpen })
 
 <template>
   <Teleport
-    :to="to"
-    :disabled="!to"
+    :to="teleportTo || 'body'"
+    :disabled="!teleportTo"
   >
     <Transition name="nb-modal">
       <div

@@ -1,0 +1,33 @@
+/** Menu order. Each section is `pages/<path>.vue`, where path is the kebab-case name. */
+export const sections = [
+  'Tokens',
+  'Layout',
+  'Card',
+  'Icon',
+  'Loader',
+  'Button',
+  'Avatar',
+  'Badge',
+  'Stat',
+  'Progress',
+  'Skeleton',
+  'Field',
+  'Input',
+  'Select',
+  'Combobox',
+  'Tag Input',
+  'Checkbox',
+  'Switch',
+  'Tabs',
+  'Segmented',
+  'Menu',
+  'Table',
+  'Tooltip',
+  'Modal',
+  'Confirm',
+  'Alert',
+  'Notification',
+  'Form',
+]
+
+export const sectionPath = (name: string) => name.toLowerCase().replace(/ /g, '-')

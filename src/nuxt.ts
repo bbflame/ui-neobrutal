@@ -1,4 +1,6 @@
 import { addComponent, addPluginTemplate, defineNuxtModule } from '@nuxt/kit'
+import type { NuxtModule } from '@nuxt/schema'
+import type { UiLabels } from './config'
 
 export interface ModuleOptions {
   /** Component prefix: `UiButton`, `UiInput`… */
@@ -6,12 +8,47 @@ export interface ModuleOptions {
   /** Adds `ui-neobrutal/styles.css` to the app. Turn off to import tokens and styles yourself. */
   css: boolean
   /** Interface strings. */
-  labels?: { close?: string }
+  labels?: Partial<UiLabels>
+  /** Auto-imports `UiForm` from `ui-neobrutal/vee-validate`. Needs `vee-validate` installed. */
+  form: boolean
+  /** Teleport target for modals, popups and notifications. `#teleports` is the only one Nuxt renders on the server. */
+  teleportTo: string
 }
 
-const COMPONENTS = ['Button', 'Field', 'Input', 'Modal'] as const
+const COMPONENTS = [
+  'Alert',
+  'Avatar',
+  'Badge',
+  'Button',
+  'Card',
+  'Checkbox',
+  'Cluster',
+  'Combobox',
+  'Confirm',
+  'Delta',
+  'Field',
+  'FormErrors',
+  'Icon',
+  'Input',
+  'Loader',
+  'Menu',
+  'Modal',
+  'Notifications',
+  'Progress',
+  'Segmented',
+  'Select',
+  'Skeleton',
+  'Stack',
+  'Stat',
+  'Switch',
+  'Table',
+  'Tabs',
+  'TagInput',
+  'Tooltip',
+] as const
 
-export default defineNuxtModule<ModuleOptions>({
+// Explicit type: without it the emitted .d.ts points into pnpm's store path (TS2742).
+const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: {
     name: 'ui-neobrutal',
     configKey: 'uiNeobrutal',
@@ -19,6 +56,8 @@ export default defineNuxtModule<ModuleOptions>({
   defaults: {
     prefix: 'Ui',
     css: true,
+    form: false,
+    teleportTo: '#teleports',
   },
   setup(options, nuxt) {
     if (options.css) nuxt.options.css.push('ui-neobrutal/styles.css')
@@ -35,10 +74,16 @@ export default defineNuxtModule<ModuleOptions>({
     const pluginOptions = JSON.stringify({
       prefix: options.prefix,
       labels: options.labels ?? {},
+      teleportTo: options.teleportTo,
       registerComponents: false,
     })
 
-    // Provides the config and a per-request modal stack, and wires links to NuxtLink.
+    // UiForm needs vee-validate, so it comes from the subpath and only when that peer is installed.
+    if (options.form) {
+      addComponent({ name: `${options.prefix}Form`, export: 'UiForm', filePath: 'ui-neobrutal/vee-validate' })
+    }
+
+    // Provides the config, a per-request modal stack and notifier, and wires links to NuxtLink.
     addPluginTemplate({
       filename: 'ui-neobrutal.plugin.mjs',
       getContents: () => [
@@ -52,3 +97,5 @@ export default defineNuxtModule<ModuleOptions>({
     })
   },
 })
+
+export default module

@@ -1,0 +1,55 @@
+.nb-stat {
+  --_fs: 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+}
+
+.nb-stat--sm {
+  --_fs: 22px;
+
+  gap: 4px;
+}
+
+.nb-stat--lg {
+  --_fs: 48px;
+}
+
+.nb-stat__label {
+  font: 700 12px / 1.2 var(--nb-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nb-muted);
+}
+
+.nb-stat__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.nb-stat__value {
+  font: var(--nb-weight-bold) var(--_fs) / 1 var(--nb-font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-stat__unit {
+  font-weight: 600;
+  font-size: max(14px, calc(var(--_fs) * 0.42));
+  color: var(--nb-muted);
+}
+
+.nb-stat__delta {
+  align-self: center;
+}
+
+.nb-stat__hint {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--nb-muted);
+}

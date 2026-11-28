@@ -1,0 +1,128 @@
+.nb-alert {
+  --_bg: var(--nb-blue);
+  --_fg: #ffffff;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: 14px 14px 14px 16px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-alert--success { --_bg: var(--nb-green); --_fg: var(--nb-ink); }
+.nb-alert--warning { --_bg: var(--nb-yellow); --_fg: var(--nb-ink); }
+.nb-alert--error { --_bg: var(--nb-red); --_fg: #ffffff; }
+
+/* Colored stripe on the left edge carries the type; the text stays on white */
+.nb-alert:not(.nb-alert--banner) {
+  border-left-width: 10px;
+  border-left-color: var(--_bg);
+}
+
+.nb-alert__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  border: var(--nb-border);
+  border-radius: 50%;
+  background: var(--_bg);
+  color: var(--_fg);
+}
+
+.nb-alert--warning .nb-alert__icon,
+.nb-alert--error .nb-alert__icon {
+  border-radius: 0;
+}
+
+.nb-alert__content {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.nb-alert__title {
+  margin: 0;
+  font: 700 15px / 1.3 var(--nb-font-display);
+}
+
+.nb-alert__text {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.nb-alert__text > :first-child { margin-top: 0; }
+.nb-alert__text > :last-child { margin-bottom: 0; }
+
+.nb-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  align-self: center;
+}
+
+.nb-alert__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin-left: auto;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nb-alert__close:hover {
+  border-color: currentColor;
+}
+
+.nb-alert__close:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: 1px;
+}
+
+/* Banner: a full-width strip in the type color, for the top of a page */
+.nb-alert--banner {
+  align-items: center;
+  padding: 10px 16px;
+  border-width: 0 0 var(--nb-border-width);
+  border-radius: 0;
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: none;
+}
+
+.nb-alert--banner .nb-alert__icon {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.nb-alert--banner .nb-alert__content {
+  padding-top: 0;
+}
+
+.nb-alert--banner .nb-alert__close:focus-visible {
+  outline-color: currentColor;
+}

@@ -1,0 +1,117 @@
+.nb-badge {
+  --_bg: var(--nb-surface);
+  --_fg: var(--nb-ink);
+  --_h: 26px;
+  --_fs: 12px;
+
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--_h);
+  padding: 0 9px;
+  border: 2px solid var(--nb-ink);
+  border-radius: calc(var(--nb-radius) - 2px);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 700 var(--_fs) / 1 var(--nb-font-display);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.nb-badge--sm {
+  --_h: 20px;
+  --_fs: 10px;
+
+  gap: 4px;
+  padding: 0 6px;
+}
+
+.nb-badge--pill {
+  border-radius: var(--nb-radius-pill);
+}
+
+.nb-badge--yellow { --_bg: var(--nb-yellow); }
+.nb-badge--green { --_bg: var(--nb-green); }
+.nb-badge--pink { --_bg: var(--nb-pink); }
+.nb-badge--red { --_bg: var(--nb-red); --_fg: #ffffff; }
+.nb-badge--blue { --_bg: var(--nb-blue); --_fg: #ffffff; }
+.nb-badge--ink { --_bg: var(--nb-ink); --_fg: var(--nb-paper); }
+
+/* Outline: white body, the color moves into a Bauhaus square in front */
+.nb-badge--outline {
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+}
+
+.nb-badge--outline:not(.nb-badge--neutral)::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--_bg);
+  outline: 2px solid var(--nb-ink);
+}
+
+.nb-badge--sm.nb-badge--outline::before {
+  width: 6px;
+  height: 6px;
+}
+
+.nb-badge--pill.nb-badge--outline::before {
+  border-radius: 50%;
+}
+
+.nb-badge__icon {
+  flex: none;
+}
+
+.nb-badge__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nb-badge--removable {
+  padding-right: 3px;
+}
+
+.nb-badge__remove {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nb-badge--sm .nb-badge__remove {
+  width: 14px;
+  height: 14px;
+}
+
+.nb-badge__remove:hover {
+  border-color: currentColor;
+}
+
+.nb-badge__remove:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: 1px;
+}
+
+.nb-badge__remove:disabled {
+  cursor: not-allowed;
+}
+
+.nb-badge--disabled {
+  opacity: 0.55;
+}

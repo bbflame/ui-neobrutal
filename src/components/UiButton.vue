@@ -2,6 +2,7 @@
 import { computed, resolveDynamicComponent } from 'vue'
 import { useUiConfig } from '../config'
 import type { ButtonProps } from '../types'
+import UiLoader from './UiLoader.vue'
 
 defineOptions({ name: 'UiButton' })
 
@@ -92,10 +93,11 @@ function onClick(event: MouseEvent) {
     :class="classes"
     @click="onClick"
   >
-    <span
+    <UiLoader
       v-if="loading"
       class="nb-button__spinner"
-      aria-hidden="true"
+      decorative
+      :size="size === 'sm' ? 14 : size === 'lg' ? 22 : 18"
     />
     <span class="nb-button__content">
       <slot name="start" />

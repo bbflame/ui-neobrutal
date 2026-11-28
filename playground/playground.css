@@ -1,0 +1,179 @@
+/* Playground chrome only. Built from the kit's tokens so it themes along with the components. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--nb-paper);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--nb-font-display);
+  font-weight: var(--nb-weight-bold);
+}
+
+.pg {
+  display: flex;
+  min-height: 100vh;
+}
+
+.pg__menu {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 220px;
+  height: 100vh;
+  overflow-y: auto;
+  border-right: var(--nb-border);
+  background: var(--nb-surface);
+}
+
+.pg__logo {
+  margin: 0;
+  padding: 20px 16px;
+  border-bottom: var(--nb-border);
+  font-size: 18px;
+}
+
+.pg__link {
+  display: block;
+  padding: 14px 16px;
+  border-bottom: var(--nb-border);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pg__link:hover {
+  background: var(--nb-paper);
+}
+
+.pg__link:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: calc(var(--nb-focus-width) * -1);
+}
+
+.pg__link.router-link-exact-active {
+  background: var(--nb-color-primary);
+  color: var(--nb-color-on-primary);
+}
+
+.pg__content {
+  flex: auto;
+  min-width: 0;
+  padding: 32px 40px 80px;
+}
+
+.pg-page > h1 {
+  margin: 0 0 24px;
+}
+
+.pg-page > h2 {
+  margin: 40px 0 16px;
+  font-size: 20px;
+}
+
+/* Settings panel */
+.pg-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding: 20px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+}
+
+.pg-settings > .nb-field {
+  width: 200px;
+}
+
+.pg-settings__flags .nb-checkbox {
+  flex: none;
+}
+
+.pg-settings__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  width: 100%;
+}
+
+/* legacy native controls, kept for pages that still use them */
+.pg-check {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pg-check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--nb-ink);
+}
+
+.pg-select {
+  width: 100%;
+  height: var(--nb-control-h-sm);
+  padding: 0 10px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: inherit;
+  font: inherit;
+}
+
+.pg-select:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: var(--nb-focus-offset);
+}
+
+/* Stage: where the component under test lives */
+.pg-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pg-output {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-ink);
+  color: var(--nb-paper);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.pg-grid {
+  display: grid;
+  grid-template-columns: max-content repeat(3, max-content);
+  gap: 16px 24px;
+  align-items: center;
+}
+
+.pg-grid__head {
+  font-weight: 800;
+}

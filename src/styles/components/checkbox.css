@@ -1,0 +1,202 @@
+/* Checkbox and switch share the layout: control, then label, then hint/error under the label */
+.nb-checkbox,
+.nb-switch {
+  --_box: 22px;
+
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--nb-font-body);
+  color: var(--nb-ink);
+}
+
+.nb-checkbox--sm,
+.nb-switch--sm {
+  --_box: 18px;
+  font-size: 14px;
+}
+
+.nb-checkbox--lg,
+.nb-switch--lg {
+  --_box: 28px;
+  font-size: 18px;
+}
+
+.nb-checkbox__label,
+.nb-switch__label {
+  position: relative;
+  display: inline-flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.nb-checkbox__text,
+.nb-switch__text {
+  min-width: 0;
+  padding-top: calc((var(--_box) - 1.4em) / 2);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* The native input stays in place for focus, clicks and forms, but invisible */
+.nb-checkbox__input,
+.nb-switch__input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--_box);
+  height: var(--_box);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.nb-checkbox .nb-field__error:not(:empty),
+.nb-checkbox .nb-field__hint,
+.nb-switch .nb-field__error:not(:empty),
+.nb-switch .nb-field__hint {
+  margin-top: 4px;
+}
+
+.nb-checkbox .nb-field__error:empty,
+.nb-switch .nb-field__error:empty {
+  display: none;
+}
+
+/* Checkbox box */
+.nb-checkbox__box {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_box);
+  height: var(--_box);
+  border: var(--nb-border);
+  border-radius: calc(var(--nb-radius) / 2);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow-sm);
+  transition:
+    transform var(--nb-duration) var(--nb-ease),
+    box-shadow var(--nb-duration) var(--nb-ease),
+    background-color var(--nb-duration) var(--nb-ease);
+}
+
+.nb-checkbox__mark {
+  width: 80%;
+  height: 80%;
+  fill: none;
+  stroke: var(--nb-ink);
+  stroke-width: 3.5;
+  stroke-linecap: square;
+  visibility: hidden;
+}
+
+.nb-checkbox--checked .nb-checkbox__box,
+.nb-checkbox--indeterminate .nb-checkbox__box {
+  background: var(--nb-color-primary);
+}
+
+.nb-checkbox--checked .nb-checkbox__mark,
+.nb-checkbox--indeterminate .nb-checkbox__mark {
+  visibility: visible;
+}
+
+.nb-checkbox__input:active + .nb-checkbox__box {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.nb-checkbox__input:focus-visible + .nb-checkbox__box,
+.nb-switch__input:focus-visible + .nb-switch__track {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: var(--nb-focus-offset);
+}
+
+.nb-checkbox--invalid .nb-checkbox__box,
+.nb-switch--invalid .nb-switch__track {
+  border-color: var(--nb-color-error);
+}
+
+/*
+ * Switch: a pill track with a round thumb that slides.
+ * Its own sizes: at the checkbox's 22px the track had 16px inside the border and the thumb looked like a dot.
+ */
+.nb-switch {
+  --_box: 28px;
+  --_pad: 2px;
+  --_track-w: calc(var(--_box) * 1.85);
+  --_thumb: calc(var(--_box) - 2 * var(--nb-border-width) - 2 * var(--_pad));
+}
+
+.nb-switch--sm {
+  --_box: 24px;
+}
+
+.nb-switch--lg {
+  --_box: 34px;
+  --_pad: 3px;
+}
+
+/* The invisible native input covers the whole track */
+.nb-switch__input {
+  width: var(--_track-w);
+}
+
+.nb-switch__track {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--_track-w);
+  height: var(--_box);
+  padding: var(--_pad);
+  border: var(--nb-border);
+  border-radius: var(--nb-radius-pill);
+  background: var(--nb-disabled-bg);
+  box-shadow: var(--nb-shadow-sm);
+  transition: background-color var(--nb-duration) var(--nb-ease);
+}
+
+.nb-switch__thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: 2px solid var(--nb-ink);
+  border-radius: 50%;
+  background: var(--nb-surface);
+  transition: transform var(--nb-duration-slow) var(--nb-ease);
+}
+
+.nb-switch--checked .nb-switch__track {
+  background: var(--nb-color-primary);
+}
+
+.nb-switch--checked .nb-switch__thumb {
+  transform: translateX(calc(var(--_track-w) - 2 * var(--nb-border-width) - 2 * var(--_pad) - var(--_thumb)));
+}
+
+.nb-switch--loading .nb-switch__label {
+  cursor: progress;
+}
+
+/* Disabled */
+.nb-checkbox--disabled .nb-checkbox__label,
+.nb-switch--disabled .nb-switch__label {
+  cursor: not-allowed;
+  color: var(--nb-muted);
+}
+
+.nb-checkbox--disabled .nb-checkbox__box,
+.nb-switch--disabled .nb-switch__track {
+  border-style: dashed;
+  border-color: var(--nb-muted);
+  background: var(--nb-disabled-bg);
+  box-shadow: none;
+}

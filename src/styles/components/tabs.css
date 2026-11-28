@@ -1,0 +1,121 @@
+.nb-tabs {
+  --_h: var(--nb-control-h-md);
+  --_fs: 14px;
+
+  font-family: var(--nb-font-display);
+  color: var(--nb-ink);
+}
+
+.nb-tabs--sm {
+  --_h: var(--nb-control-h-sm);
+  --_fs: 13px;
+}
+
+.nb-tabs--lg {
+  --_h: var(--nb-control-h-lg);
+  --_fs: 16px;
+}
+
+.nb-tabs__list {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.nb-tabs--block .nb-tabs__list {
+  display: flex;
+}
+
+.nb-tabs--block .nb-tabs__tab {
+  flex: 1;
+}
+
+.nb-tabs__tab {
+  position: relative;
+  flex: none;
+  height: var(--_h);
+  padding: 0 18px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 var(--_fs) / 1 var(--nb-font-display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nb-tabs__tab:focus-visible {
+  z-index: 1;
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: calc(var(--nb-focus-width) * -1 - 2px);
+}
+
+.nb-tabs__tab:disabled {
+  color: var(--nb-muted);
+  cursor: not-allowed;
+}
+
+/* Segmented: one bordered strip, the selected segment filled */
+.nb-tabs--segmented .nb-tabs__list {
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-tabs--segmented .nb-tabs__tab + .nb-tabs__tab {
+  border-left: var(--nb-border);
+}
+
+.nb-tabs--segmented .nb-tabs__tab--selected {
+  background: var(--nb-color-primary);
+  color: var(--nb-color-on-primary);
+}
+
+@media (hover: hover) {
+  .nb-tabs--segmented .nb-tabs__tab:not(.nb-tabs__tab--selected, :disabled):hover {
+    background: var(--nb-paper);
+  }
+}
+
+/* Line: tabs on a thick rule, the selected one gets a block underline */
+.nb-tabs--line .nb-tabs__list {
+  gap: 4px;
+  border-bottom: var(--nb-border);
+}
+
+.nb-tabs--line .nb-tabs__tab {
+  padding: 0 14px;
+}
+
+.nb-tabs--line .nb-tabs__tab::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 6px;
+  background: var(--nb-color-primary);
+  border-top: var(--nb-border-width) solid var(--nb-ink);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--nb-duration) var(--nb-ease);
+}
+
+.nb-tabs--line .nb-tabs__tab--selected::after {
+  transform: scaleY(1);
+}
+
+.nb-tabs--disabled {
+  opacity: 0.6;
+}
+
+.nb-tabs__panel {
+  padding-top: 20px;
+  font-family: var(--nb-font-body);
+}
+
+.nb-tabs__panel:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: var(--nb-focus-offset);
+}

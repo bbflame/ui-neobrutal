@@ -1,0 +1,13 @@
+.nb-confirm__text {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nb-confirm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}

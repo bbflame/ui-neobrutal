@@ -1,0 +1,29 @@
+.nb-form-errors {
+  padding: 14px 16px;
+  margin: 0 0 20px;
+  border: var(--nb-border);
+  border-left-width: 12px;
+  border-left-color: var(--nb-color-error);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+  box-shadow: var(--nb-shadow-sm);
+}
+
+.nb-form-errors__title {
+  margin: 0 0 6px;
+  font: 700 15px / 1.3 var(--nb-font-display);
+  color: var(--nb-color-error);
+}
+
+.nb-form-errors__list,
+.nb-form-errors__single {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.nb-form-errors__list {
+  padding-left: 18px;
+}

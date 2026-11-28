@@ -1,0 +1,81 @@
+.nb-progress {
+  --_bg: var(--nb-yellow);
+  --_h: 22px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+}
+
+.nb-progress--sm { --_h: 14px; }
+.nb-progress--lg { --_h: 32px; }
+.nb-progress--green { --_bg: var(--nb-green); }
+.nb-progress--blue { --_bg: var(--nb-blue); }
+.nb-progress--red { --_bg: var(--nb-red); }
+.nb-progress--pink { --_bg: var(--nb-pink); }
+.nb-progress--ink { --_bg: var(--nb-ink); }
+
+.nb-progress__head {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.nb-progress__label {
+  font: 700 13px / 1.2 var(--nb-font-display);
+}
+
+.nb-progress__value {
+  margin-left: auto;
+  font: 700 13px / 1.2 var(--nb-font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nb-progress__track {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--_h);
+  overflow: hidden;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  box-shadow: var(--nb-shadow-sm);
+}
+
+.nb-progress__fill {
+  height: 100%;
+  background: var(--_bg);
+  transition: width var(--nb-duration-slow) var(--nb-ease);
+}
+
+/* A solid edge where a partial fill ends */
+.nb-progress__fill--edge {
+  box-shadow: var(--nb-border-width) 0 0 0 var(--nb-ink);
+}
+
+.nb-progress__tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--nb-ink);
+}
+
+/* Indeterminate: a block shuttles across */
+.nb-progress--indeterminate .nb-progress__fill {
+  width: 30%;
+  border-right: var(--nb-border);
+  border-left: var(--nb-border);
+  animation: nb-progress-shuttle 1.1s var(--nb-ease) infinite alternate;
+}
+
+@keyframes nb-progress-shuttle {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(243%); }
+}

@@ -128,8 +128,8 @@
   width: 100%;
 }
 
-/* States */
-.nb-button--disabled {
+/* States. A loading button keeps its colors: it is busy, not unavailable. */
+.nb-button--disabled:not(.nb-button--loading) {
   --_bg: var(--nb-disabled-bg);
   --_fg: var(--nb-muted);
   cursor: not-allowed;
@@ -144,27 +144,19 @@
 
 .nb-button--loading {
   cursor: progress;
+  box-shadow: var(--nb-shadow-sm);
 }
 
 .nb-button--loading .nb-button__content {
   visibility: hidden;
 }
 
-/* Spinner: a square that turns, no blur, no gradient */
-.nb-button__spinner {
+/*
+ * Loader sits over the hidden content, in the text color.
+ * Doubled class: loader.css comes later and its `.nb-loader { position: relative }` would win a tie.
+ */
+.nb-button__spinner.nb-button__spinner {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border: 3px solid var(--_fg);
-  background: transparent;
-  animation: nb-button-spin 700ms steps(4) infinite;
-}
-
-@keyframes nb-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  inset: 0;
+  color: var(--_fg);
 }

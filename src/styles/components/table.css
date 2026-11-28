@@ -1,0 +1,194 @@
+/*
+ * The wrapper has no overflow by default, so the header sticks to the page (with `--_sticky-top` for an app bar).
+ * With `maxHeight` it becomes the scroll container and the header sticks inside it.
+ */
+.nb-table {
+  --_sticky-top: 0px;
+  --_pad-y: 12px;
+  --_pad-x: 14px;
+  --_r: calc(var(--nb-radius) - var(--nb-border-width));
+
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius);
+  background: var(--nb-surface);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-body);
+  box-shadow: var(--nb-shadow);
+}
+
+.nb-table--compact {
+  --_pad-y: 7px;
+  --_pad-x: 10px;
+}
+
+/* Without a sticky header nothing ties the table to the page scroll: wide tables scroll sideways */
+.nb-table:not(.nb-table--sticky) {
+  overflow-x: auto;
+}
+
+.nb-table--scroll {
+  --_sticky-top: 0px !important;
+
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.nb-table__table {
+  width: 100%;
+  /* `separate`: borders on sticky cells move with them; collapsed ones stay behind */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-table__caption {
+  padding: 14px var(--_pad-x);
+  border-bottom: var(--nb-border);
+  font: var(--nb-weight-bold) 16px / 1.2 var(--nb-font-display);
+  text-align: left;
+}
+
+.nb-table__th {
+  padding: var(--_pad-y) var(--_pad-x);
+  border-bottom: var(--nb-border);
+  background: var(--nb-ink);
+  color: var(--nb-paper);
+  font: 700 12px / 1.2 var(--nb-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nb-table__table:not(:has(caption:not(.nb-visually-hidden))) .nb-table__th:first-child {
+  border-top-left-radius: var(--_r);
+}
+
+.nb-table__table:not(:has(caption:not(.nb-visually-hidden))) .nb-table__th:last-child {
+  border-top-right-radius: var(--_r);
+}
+
+.nb-table--sticky .nb-table__th {
+  position: sticky;
+  top: var(--_sticky-top);
+  z-index: 2;
+}
+
+.nb-table__sort {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.nb-table__sort:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-yellow);
+  outline-offset: 3px;
+}
+
+.nb-table__sort-icon {
+  opacity: 0.4;
+}
+
+.nb-table__th--sorted .nb-table__sort-icon {
+  opacity: 1;
+  color: var(--nb-yellow);
+}
+
+.nb-table__td {
+  padding: var(--_pad-y) var(--_pad-x);
+  border-bottom: 2px solid var(--nb-ink);
+  vertical-align: middle;
+}
+
+.nb-table__row:last-child > .nb-table__td {
+  border-bottom: 0;
+}
+
+.nb-table__row:last-child > .nb-table__td:first-child {
+  border-bottom-left-radius: var(--_r);
+}
+
+.nb-table__row:last-child > .nb-table__td:last-child {
+  border-bottom-right-radius: var(--_r);
+}
+
+/* Explicit for every alignment: a <th> centers its text by default */
+.nb-table__cell--left {
+  text-align: left;
+}
+
+.nb-table__cell--center {
+  text-align: center;
+}
+
+.nb-table__cell--right {
+  text-align: right;
+}
+
+.nb-table__th.nb-table__cell--right .nb-table__sort {
+  flex-direction: row-reverse;
+}
+
+@media (hover: hover) {
+  .nb-table__row:not(.nb-table__row--own):hover > .nb-table__td {
+    background: var(--nb-paper);
+  }
+}
+
+/* Own row: primary fill and a thick ink marker on the left, readable without color too */
+.nb-table__row--own > .nb-table__td {
+  background: var(--nb-color-primary);
+  color: var(--nb-color-on-primary);
+  font-weight: 700;
+}
+
+.nb-table__row--own > .nb-table__td:first-child {
+  box-shadow: inset 6px 0 0 0 var(--nb-ink);
+}
+
+.nb-table__row--own:focus-visible {
+  outline: var(--nb-focus-width) solid var(--nb-color-focus);
+  outline-offset: calc(var(--nb-focus-width) * -1);
+}
+
+.nb-table__empty {
+  padding: 32px var(--_pad-x);
+  color: var(--nb-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.nb-table__footer {
+  padding: 12px var(--_pad-x);
+  border-top: var(--nb-border);
+}
+
+/* Floats at the bottom edge of the view while the own row is off screen (above or below); takes no space */
+.nb-table__jump {
+  position: sticky;
+  bottom: 16px;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  height: 0;
+  pointer-events: none;
+}
+
+.nb-table__jump-button {
+  pointer-events: auto;
+  transform: translateY(-100%);
+}

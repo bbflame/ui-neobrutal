@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Vue 3 UI kit in a neo-brutalist style with Bauhaus details",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@10.28.0",
   "sideEffects": [
@@ -30,7 +31,10 @@
     "./styles.css": "./dist/styles.css"
   },
   "scripts": {
+    "dev": "vite --config playground/vite.config.ts",
+    "playground:build": "vite build --config playground/vite.config.ts",
     "build": "vite build",
+    "dev:lib": "vite build --watch",
     "prepare": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -61,6 +65,7 @@
     "vite-plugin-dts": "^4.5.0",
     "vitest": "^3.2.0",
     "vue": "^3.5.0",
+    "vue-router": "^4.6.5",
     "vue-tsc": "^3.0.0"
   }
 }

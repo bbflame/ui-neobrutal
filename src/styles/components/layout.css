@@ -1,0 +1,42 @@
+/* Layout primitives: spacing comes from --nb-space-* so screens stay on one rhythm */
+.nb-stack {
+  --_gap: var(--nb-space-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  min-width: 0;
+}
+
+.nb-stack--start { align-items: flex-start; }
+.nb-stack--center { align-items: center; }
+.nb-stack--end { align-items: flex-end; }
+
+/* Lists render without bullets when a stack or cluster is a <ul>/<ol> */
+ul.nb-stack,
+ol.nb-stack,
+ul.nb-cluster,
+ol.nb-cluster {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nb-cluster {
+  --_gap: var(--nb-space-sm);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--_gap);
+  min-width: 0;
+}
+
+.nb-cluster--nowrap { flex-wrap: nowrap; }
+.nb-cluster--align-start { align-items: flex-start; }
+.nb-cluster--align-center { align-items: center; }
+.nb-cluster--align-end { align-items: flex-end; }
+.nb-cluster--align-baseline { align-items: baseline; }
+.nb-cluster--align-stretch { align-items: stretch; }
+.nb-cluster--justify-center { justify-content: center; }
+.nb-cluster--justify-end { justify-content: flex-end; }
+.nb-cluster--justify-between { justify-content: space-between; }

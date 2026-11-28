@@ -1,0 +1,37 @@
+/* A small tag rather than colored text: green or red text on paper would be too faint to read */
+.nb-delta {
+  --_bg: var(--nb-disabled-bg);
+  --_fg: var(--nb-ink);
+
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+  box-sizing: border-box;
+  padding: 3px 7px;
+  border: 2px solid var(--nb-ink);
+  border-radius: calc(var(--nb-radius) - 2px);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 800 14px / 1 var(--nb-font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.nb-delta--sm {
+  padding: 2px 5px;
+  font-size: 11px;
+}
+
+.nb-delta--good {
+  --_bg: var(--nb-green);
+}
+
+.nb-delta--bad {
+  --_bg: var(--nb-red);
+  --_fg: #ffffff;
+}
+
+.nb-delta__suffix {
+  font: 600 0.85em / 1 var(--nb-font-body);
+}
