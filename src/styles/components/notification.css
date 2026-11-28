@@ -53,7 +53,7 @@
 
 .nb-notification--info {
   --_bg: var(--nb-blue);
-  --_fg: #ffffff;
+  --_fg: var(--nb-ink);
 }
 
 /* Colored badge on the left: the type at a glance, the text stays on white for contrast */

@@ -37,7 +37,7 @@
 .nb-badge--green { --_bg: var(--nb-green); }
 .nb-badge--pink { --_bg: var(--nb-pink); }
 .nb-badge--red { --_bg: var(--nb-red); --_fg: #ffffff; }
-.nb-badge--blue { --_bg: var(--nb-blue); --_fg: #ffffff; }
+.nb-badge--blue { --_bg: var(--nb-blue); --_fg: var(--nb-ink); }
 .nb-badge--ink { --_bg: var(--nb-ink); --_fg: var(--nb-paper); }
 
 /* Outline: white body, the color moves into a Bauhaus square in front */

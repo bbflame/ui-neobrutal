@@ -3,17 +3,17 @@
  * Volume comes from hard offset shadows and solid borders, never from blur.
  */
 :root {
-  /* Palette: Bauhaus primaries on warm paper */
-  --nb-ink: #111111;
-  --nb-paper: #fff8e7;
+  /* Palette: electric cyan and golden yellow on cool blueprint paper, deep violet ink */
+  --nb-ink: #2d1541;
+  --nb-paper: #e4f1f7;
   --nb-surface: #ffffff;
-  --nb-muted: #5c5547;
-  --nb-disabled-bg: #ebe5d6;
-  --nb-yellow: #ffd23f;
-  --nb-red: #e63a2e;
-  --nb-blue: #1f4fa8;
+  --nb-muted: #5e5470;
+  --nb-disabled-bg: #d5e2e9;
+  --nb-yellow: #f7ce2c;
+  --nb-red: #e90e2e;
+  --nb-blue: #08e3f5;
   --nb-pink: #ff6fb5;
-  --nb-green: #2fbf71;
+  --nb-green: #59c413;
 
   /* Roles */
   --nb-color-primary: var(--nb-yellow);
@@ -22,7 +22,8 @@
   --nb-color-on-secondary: var(--nb-ink);
   --nb-color-danger: var(--nb-red);
   --nb-color-on-danger: #ffffff;
-  --nb-color-focus: var(--nb-blue);
+  /* Cyan is too light against paper for a focus ring (1.5:1), so focus uses ink */
+  --nb-color-focus: var(--nb-ink);
   --nb-color-error: var(--nb-red);
 
   /* Lines and corners */
@@ -64,5 +65,5 @@
   --nb-duration-slow: 220ms;
   --nb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --nb-overlay: rgb(17 17 17 / 0.55);
+  --nb-overlay: rgb(45 21 65 / 0.55);
 }

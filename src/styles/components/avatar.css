@@ -53,7 +53,7 @@
 
 .nb-avatar--blue {
   --_bg: var(--nb-blue);
-  --_fg: #ffffff;
+  --_fg: var(--nb-ink);
 }
 
 .nb-avatar--pink {

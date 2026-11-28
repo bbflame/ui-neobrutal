@@ -19,7 +19,7 @@
 .nb-card--green { --_bg: var(--nb-green); }
 .nb-card--pink { --_bg: var(--nb-pink); }
 .nb-card--red { --_bg: var(--nb-red); --_fg: #ffffff; }
-.nb-card--blue { --_bg: var(--nb-blue); --_fg: #ffffff; }
+.nb-card--blue { --_bg: var(--nb-blue); --_fg: var(--nb-ink); }
 
 .nb-card--shadow-sm { box-shadow: var(--nb-shadow-sm); }
 .nb-card--shadow-md { box-shadow: var(--nb-shadow); }
