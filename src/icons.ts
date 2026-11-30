@@ -31,6 +31,9 @@ export const builtinIcons = {
   'share': 'M12 15V3m-5 5l5-5 5 5M4 13v7h16v-7',
   'trophy': 'M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H3v1a4 4 0 0 0 4 4m10-5h4v1a4 4 0 0 1-4 4M12 14v4m-4 2h8',
   'send': 'M21 3L3 10.5l7 3 3 7L21 3zM10 13.5L21 3',
+  'menu': 'M4 6h16M4 12h16M4 18h16',
+  'volume-on': 'M3 9h4l5-4v14l-5-4H3V9zm13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12',
+  'volume-off': 'M3 9h4l5-4v14l-5-4H3V9zm13 0l5 6m0-6l-5 6',
 } satisfies Record<string, IconDefinition>
 
 export type BuiltinIconName = keyof typeof builtinIcons

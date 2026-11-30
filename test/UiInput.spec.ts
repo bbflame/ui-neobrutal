@@ -132,6 +132,14 @@ describe('UiInput', () => {
     expect(wrapper.find('input').attributes('maxlength')).toBe('24')
   })
 
+  it('puts a textarea counter under the field, not beside it', async () => {
+    const wrapper = mountInput({ type: 'textarea', maxlength: 2000, counter: true, modelValue: 'Таймер' })
+    expect(wrapper.find('.nb-field__addon--append').exists()).toBe(false)
+    expect(wrapper.find('.nb-field__below .nb-input__counter').text()).toBe('6/2000')
+    await wrapper.find('textarea').setValue('Таймер завис')
+    expect(wrapper.find('.nb-input__counter').text()).toBe('12/2000')
+  })
+
   it('marks the input invalid and points to the error', () => {
     const wrapper = mountInput({ error: 'Такое слово уже есть' })
     const input = wrapper.find('input')

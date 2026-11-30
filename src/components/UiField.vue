@@ -15,6 +15,8 @@ defineSlots<{
   label?: () => unknown
   prepend?: () => unknown
   append?: () => unknown
+  /** Under the control, aligned to the end: a length counter for a textarea, a short note. */
+  below?: () => unknown
 }>()
 
 const uid = useId()
@@ -74,6 +76,13 @@ const slotProps = computed<FieldSlotProps>(() => ({
         v-if="$slots.append"
         class="nb-field__addon nb-field__addon--append"
       ><slot name="append" /></span>
+    </div>
+
+    <div
+      v-if="$slots.below"
+      class="nb-field__below"
+    >
+      <slot name="below" />
     </div>
 
     <!-- Always in the DOM so screen readers announce errors as they appear. -->

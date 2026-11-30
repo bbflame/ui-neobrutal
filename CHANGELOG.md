@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Icons: `menu`, `volume-on`, `volume-off`.
+- `UiField`: `below` slot under the control, aligned to the end.
+- `UiInput`: a textarea's length counter goes under the field (`below`) instead of an addon column that took its width on narrow screens; one-line inputs keep the counter inside.
 - New components: `UiBadge`, `UiSegmented`, `UiCombobox`, `UiTagInput`, `UiStat`, `UiDelta`, `UiProgress`, `UiTable`, `UiAlert`, `UiMenu`, `UiSkeleton`, `UiCard`, `UiStack`, `UiCluster`.
 - Tokens: spacing steps `--nb-space-xs…xl` (4/8/16/24/40).
 - Config labels: `remove`, `noResults`, `jumpToRow`, `empty`, `increase`, `decrease`, `of`. The Nuxt module's `labels` option takes any of `UiLabels`.

@@ -45,6 +45,11 @@ describe('UiLoader', () => {
 })
 
 describe('UiIcon', () => {
+  it.each(['menu', 'volume-on', 'volume-off'])('has the built-in icon %s', (name) => {
+    const wrapper = mount(UiIcon, { props: { name } })
+    expect(wrapper.find('path').attributes('d')).toBeTruthy()
+  })
+
   it('draws a built-in icon, decorative by default', () => {
     const wrapper = mount(UiIcon, { props: { name: 'check' } })
     expect(wrapper.element.tagName.toLowerCase()).toBe('svg')

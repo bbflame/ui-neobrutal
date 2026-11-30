@@ -79,6 +79,13 @@
   margin: 0;
 }
 
+.nb-field__below {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--nb-space-sm, 8px);
+  margin-top: 6px;
+}
+
 .nb-field__hint,
 .nb-field__error:not(:empty) {
   margin-top: 6px;

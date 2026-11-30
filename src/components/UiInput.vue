@@ -272,13 +272,25 @@ defineExpose({ focus, blur, select, insert, flush, el })
       />
     </template>
 
+    <!-- A one-line input keeps its counter inside, after the text; a textarea gets it under the field,
+         so the counter does not take a column of its width. -->
     <template
-      v-if="$slots.append || showCounter"
+      v-if="$slots.append || (showCounter && !isTextarea)"
       #append
     >
       <slot name="append" />
       <span
-        v-if="showCounter"
+        v-if="showCounter && !isTextarea"
+        class="nb-input__counter"
+        :class="{ 'nb-input__counter--limit': atLimit }"
+      >{{ length }}/{{ maxlength }}</span>
+    </template>
+
+    <template
+      v-if="showCounter && isTextarea"
+      #below
+    >
+      <span
         class="nb-input__counter"
         :class="{ 'nb-input__counter--limit': atLimit }"
       >{{ length }}/{{ maxlength }}</span>

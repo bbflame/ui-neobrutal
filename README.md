@@ -12,7 +12,7 @@ The kit owns both look and behavior: focus trap, keyboard, ARIA and the modal st
 | ---------- | ------------ |
 | `UiButton` | Button, `<a>` or router link from one component; variants `primary` / `secondary` / `danger` / `ghost`, sizes, shapes `rect` / `pill` / `circle`, `loading` with a turning ring, `block` |
 | `UiField`  | Label, hint, error and addons around any control; gives the control its `id`, `aria-describedby`, `aria-invalid` |
-| `UiInput`  | Text, number, textarea; digit masks, debounce, length counter, autogrow, `insert()` at caret |
+| `UiInput`  | Text, number, textarea; digit masks, debounce, length counter (under a textarea), autogrow, `insert()` at caret |
 | `UiSelect` | Select-only combobox: arrows, Home/End, PageUp/PageDown, typeahead; object or primitive options, `clearable`, option slot |
 | `UiCheckbox` | Boolean, `trueValue` / `falseValue`, or a group sharing one array `v-model`; `indeterminate` |
 | `UiSwitch` | `role="switch"`; `loading` keeps it focusable and shows a loader in the thumb while saving |
